@@ -1,0 +1,17 @@
+/.env
+/.env.*
+!/.env.example
+
+# File có mật khẩu - không đưa lên GitHub
+/backend/.env
+/Hướng dẫn chạy.txt
+
+# File tạm Laravel tự sinh (phiên đăng nhập, cache, log)
+/storage/framework/sessions/*
+/storage/framework/views/*
+/storage/framework/cache/data/*
+/storage/logs/*
+!/storage/**/.gitignore
+
+# Thư viện, cài lại bằng composer install
+/vendor/
