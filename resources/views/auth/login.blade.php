@@ -8,8 +8,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>Đăng nhập | Bộ Tứ Siêu Đẳng Pâtisserie</title>
-
+    <title>Đăng nhập | Maison Mocha Pâtisserie</title>
     <!-- FONTS -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,7 +28,7 @@
         defer
     ></script>
 
-    <!-- BỘ TỨ SIÊU ĐẲNG LOGIN STYLE -->
+    <!-- LOGIN STYLE -->
     <style>
         .login-page {
             font-family: "Be Vietnam Pro", Arial, sans-serif;
@@ -360,7 +359,7 @@
         <a href="{{ route('home') }}" class="brand">
             <img
                 src="{{ asset('admin/assets/brand-logo.png') }}"
-                alt="Bộ Tứ Siêu Đẳng Pâtisserie"
+                alt="Maison Mocha Pâtisserie"
                 class="brand-logo-image"
             >
         </a>
@@ -373,7 +372,7 @@
             </h1>
 
             <p>
-                Chào mừng bạn trở lại Bộ Tứ Siêu Đẳng.
+                Chào mừng bạn trở lại Maison Mocha.
                 Cùng khám phá những chiếc bánh ngọt
                 được làm bằng tất cả sự tận tâm.
             </p>
@@ -397,7 +396,7 @@
             <a href="{{ route('home') }}" class="mobile-brand">
                 <img
                     src="{{ asset('admin/assets/brand-logo.png') }}"
-                    alt="Bộ Tứ Siêu Đẳng Pâtisserie"
+                    alt="Maison Mocha Pâtisserie"
                     class="mobile-logo-image"
                 >
             </a>

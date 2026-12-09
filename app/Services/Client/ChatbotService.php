@@ -34,7 +34,7 @@ class ChatbotService
 
         if ($asksAboutDeliveryArea && !$asksAboutAnOrder) {
             return $this->result(
-                'Bộ Tứ Siêu Đẳng hiện chỉ giao bánh trong khu vực nội thành TP. Hồ Chí Minh. '
+                'Maison Mocha hiện chỉ giao bánh trong khu vực nội thành TP. Hồ Chí Minh. '
                 . 'Tiệm chưa hỗ trợ giao ngoài khu vực này. '
                 . 'Nếu chưa chắc địa chỉ của mình có thuộc phạm vi giao bánh, '
                 . 'bạn vui lòng liên hệ tiệm để xác nhận trước khi đặt nhé.'

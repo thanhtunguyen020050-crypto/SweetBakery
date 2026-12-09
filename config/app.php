@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'name' => env('APP_NAME', 'Bộ Tứ Siêu Đẳng Pâtisserie'),
+    'name' => env('APP_NAME', 'Maison Mocha Pâtisserie'),
     'env' => env('APP_ENV', 'local'),
     'debug' => (bool) env('APP_DEBUG', true),
     'url' => env('APP_URL', 'http://localhost:8000'),

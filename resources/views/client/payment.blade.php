@@ -1,6 +1,6 @@
 ﻿@extends('layouts.app')
 
-@section('title', 'Thanh toán | Bộ Tứ Siêu Đẳng Pâtisserie')
+@section('title', 'Thanh toán | Maison Mocha Pâtisserie')
 
 @section('styles')
     <link rel="stylesheet" href="{{ asset('css/payment.css') }}">
@@ -170,7 +170,7 @@
                             <select id="orderCity" class="form-control">
                                 <option value="TP. Hồ Chí Minh">TP. Hồ Chí Minh</option>
                             </select>
-                            <small>Bộ Tứ Siêu Đẳng chỉ giao bánh trong nội thành TP. Hồ Chí Minh.</small>
+                            <small>Maison Mocha chỉ giao bánh trong nội thành TP. Hồ Chí Minh.</small>
                         </div>
 
                         <div class="form-group">

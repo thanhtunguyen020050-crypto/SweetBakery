@@ -50,7 +50,7 @@ async function loadLikedProducts() {
 
 function renderLikedCard(product, index) {
     const maSP = product.MaSP || product._id || `BK0${index + 1}`;
-    const tenSP = product.TenSP || 'Bánh ngọt Bộ Tứ Siêu Đẳng';
+    const tenSP = product.TenSP || 'Bánh ngọt Maison Mocha';
     const moTa = product.MoTa || 'Hương vị ngọt ngào chế tác thủ công.';
     const imgUrl = resolveImageUrl(product.HinhAnh, index);
     const price = Array.isArray(product.KichThuoc) && product.KichThuoc.length > 0 ? product.KichThuoc[0].Gia : (product.Gia || 100000);

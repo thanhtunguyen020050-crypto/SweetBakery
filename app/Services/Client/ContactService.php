@@ -32,12 +32,25 @@ final class ContactService
             throw new \InvalidArgumentException('Địa chỉ email không hợp lệ.');
         }
 
-        $host = $_ENV['MAIL_HOST'] ?? getenv('MAIL_HOST') ?: 'smtp.gmail.com';
-        $port = (int)($_ENV['MAIL_PORT'] ?? getenv('MAIL_PORT') ?: 587);
-        $username = $_ENV['MAIL_USERNAME'] ?? getenv('MAIL_USERNAME') ?: 'botusieudang@gmail.com';
-        $password = $_ENV['MAIL_PASSWORD'] ?? getenv('MAIL_PASSWORD') ?: '';
-        $fromAddr = $_ENV['MAIL_FROM_ADDRESS'] ?? getenv('MAIL_FROM_ADDRESS') ?: $username;
-        $fromName = $_ENV['MAIL_FROM_NAME'] ?? getenv('MAIL_FROM_NAME') ?: 'The Little Prince Pâtisserie';
+        $host = $_ENV['MAIL_HOST'] ?? (getenv('MAIL_HOST') ?: 'tathiminhchau2105@gmail.com');
+        $port = (int) ($_ENV['MAIL_PORT'] ?? (getenv('MAIL_PORT') ?: 587));
+
+        $username = trim((string) ($_ENV['MAIL_USERNAME'] ?? getenv('MAIL_USERNAME')));
+        $password = (string) ($_ENV['MAIL_PASSWORD'] ?? getenv('MAIL_PASSWORD'));
+
+        $fromAddr = trim((string) ($_ENV['MAIL_FROM_ADDRESS'] ?? getenv('MAIL_FROM_ADDRESS')));
+        $fromAddr = $fromAddr !== '' ? $fromAddr : $username;
+
+        $fromName = trim((string) ($_ENV['MAIL_FROM_NAME'] ?? getenv('MAIL_FROM_NAME')));
+        $fromName = $fromName !== '' ? $fromName : 'Sweet Bakery';
+
+        if (
+            !filter_var($username, FILTER_VALIDATE_EMAIL)
+            || !filter_var($fromAddr, FILTER_VALIDATE_EMAIL)
+            || $password === ''
+        ) {
+            throw new \RuntimeException('Chức năng gửi thư liên hệ chưa được cấu hình.');
+        }
 
         $mail = new PHPMailer(true);
 

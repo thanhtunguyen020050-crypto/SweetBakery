@@ -1,6 +1,6 @@
 ﻿@extends('layouts.app')
 
-@section('title', 'Thông tin tài khoản | Bộ Tứ Siêu Đẳng Pâtisserie')
+@section('title', 'Thông tin tài khoản | Maison Mocha Pâtisserie')
 
 @section('styles')
     <link rel="stylesheet" href="{{ asset('css/info.css') }}">
@@ -81,7 +81,7 @@
                     <option value="TP. Hồ Chí Minh">TP. Hồ Chí Minh</option>
                 </select>
                 <small id="deliveryAreaHint">
-                    Bộ Tứ Siêu Đẳng chỉ giao bánh trong nội thành TP. Hồ Chí Minh.
+                    Maison Mocha chỉ giao bánh trong nội thành TP. Hồ Chí Minh.
                 </small>
             </div>
 

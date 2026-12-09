@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Chi Tiết Bánh Ngọt | Bộ Tứ Siêu Đẳng Pâtisserie')
+@section('title', 'Chi Tiết Bánh Ngọt | Maison Mocha Pâtisserie')
 
 @section('styles')
     <link rel="stylesheet" href="{{ asset('css/details.css') }}">

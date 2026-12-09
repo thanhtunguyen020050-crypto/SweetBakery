@@ -43,10 +43,7 @@ class MailService
             $mail->CharSet = 'UTF-8';
             $mail->Timeout = 15;
 
-            $mail->setFrom(
-                env('MAIL_FROM_ADDRESS', 'botusieudang@gmail.com'),
-                env('MAIL_FROM_NAME', 'The Little Prince Pâtisserie')
-            );
+            $mail->setFrom($fromAddress, $fromName);
             $mail->addAddress($toEmail, $toName);
 
             $mail->isHTML(true);

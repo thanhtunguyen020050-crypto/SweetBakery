@@ -1,5 +1,5 @@
 ﻿/* =========================================================
-   Bộ Tứ Siêu Đẳng — PRODUCT DETAILS
+   TMaison Mocha — PRODUCT DETAILS
 ========================================================= */
 
 let currentProduct = null;
@@ -157,12 +157,12 @@ function renderDetailsUI(product) {
 
     const tenSP =
         product.TenSP ||
-        'Bánh Ngọt Bộ Tứ Siêu Đẳng';
+        'Bánh Ngọt Maison Mocha';
 
 
     const moTa =
         product.MoTa ||
-        'Chiếc bánh được các nghệ nhân bánh Bộ Tứ Siêu Đẳng chế tác tỉ mỉ với nguyên liệu hữu cơ nướng tươi mỗi ngày.';
+        'Chiếc bánh được các nghệ nhân bánh Maison Mocha chế tác tỉ mỉ với nguyên liệu hữu cơ nướng tươi mỗi ngày.';
 
 
     const status =
