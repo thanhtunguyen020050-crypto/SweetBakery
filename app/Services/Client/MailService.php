@@ -30,7 +30,7 @@ class MailService
             ];
 
             $mail->setFrom(
-                env('MAIL_FROM_ADDRESS', 'leminhthuc1882005@gmail.com'),
+                env('MAIL_FROM_ADDRESS', 'botusieudang@gmail.com'),
                 env('MAIL_FROM_NAME', 'The Little Prince Pâtisserie')
             );
             $mail->addAddress($toEmail, $toName);
