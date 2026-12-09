@@ -38,6 +38,7 @@ class CustomerController extends Controller
         $account = $request->attributes->get('account');
         if (!$account) abort(401);
         $data = \App\Helpers\DocumentSerializer::document($account);
+        $data['hasPassword'] = !empty($data['TaiKhoan']['MatKhau']);
         unset($data['TaiKhoan']['MatKhau'], $data['resetPasswordToken'], $data['resetPasswordExpiresAt']);
         return response()->json(['success' => true, 'data' => $data]);
     }
@@ -47,10 +48,14 @@ class CustomerController extends Controller
         $account = $request->attributes->get('account');
         if (!$account) abort(401);
         $data = $request->validate([
-            'HoTen' => 'required|string|max:150', 'SDT' => 'nullable|regex:/^[0-9+ .()-]{9,20}$/',
-            'NgaySinh' => 'nullable|date|before_or_equal:today',
-            'GioiTinh' => 'nullable|in:Nam,Nữ,Khác', 'DiaChi' => 'nullable|string|max:500',
-        ]);
+        'HoTen' => 'required|string|max:150',
+        'SDT' => 'nullable|regex:/^[0-9+ .()-]{9,20}$/',
+        'NgaySinh' => 'nullable|date|before_or_equal:today',
+        'GioiTinh' => 'nullable|in:Nam,Nữ,Khác',
+        'DiaChi' => 'nullable|string|max:500',
+    ], [
+        'SDT.regex' => 'Số điện thoại không hợp lệ. Vui lòng nhập đầy đủ số điện thoại.',
+    ]);
         if (!empty($data['NgaySinh'])) $data['NgaySinh'] = \App\Helpers\MongoValue::date($data['NgaySinh']);
         (new \App\Repositories\UserRepository())->updateProfile($account['_id'], $data);
         return response()->json(['success' => true, 'message' => 'Đã cập nhật thông tin.']);

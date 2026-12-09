@@ -1,6 +1,6 @@
 ﻿@extends('layouts.app')
 
-@section('title', 'Danh Mục Bánh | The Little Prince Sweet Bakery')
+@section('title', 'Danh Mục Bánh | Maison Mocha Pâtisserie')
 
 @section('styles')
     <link rel="stylesheet" href="{{ asset('css/cate.css') }}">
@@ -11,7 +11,7 @@
     <header class="cate-header">
             <p class="eyebrow">BÁNH TƯƠI MỖI NGÀY</p>
             <h1>Danh Mục Sản Phẩm</h1>
-            <p class="cate-subtitle">Khám phá các thế giới đồ ngọt phong phú được chuẩn bị tươi mới mỗi sáng tại tiệm bánh Little Prince.</p>
+            <p class="cate-subtitle">Khám phá các thế giới đồ ngọt phong phú được chuẩn bị tươi mới mỗi sáng tại tiệm bánh Maison Mocha.</p>
         </header>
     <div class="container">
         

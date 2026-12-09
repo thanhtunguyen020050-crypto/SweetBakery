@@ -1,6 +1,6 @@
-﻿@extends('layouts.app')
+@extends('layouts.app')
 
-@section('title', 'Liên Hệ | The Little Prince Sweet Bakery')
+@section('title', 'Liên Hệ | Maison Mocha Pâtisserie')
 
 @section('styles')
     <link rel="stylesheet" href="{{ asset('css/contact.css') }}">
@@ -13,7 +13,7 @@
         <!-- HERO HEADER -->
         <header class="contact-header">
             <p class="eyebrow"><i class="fa-solid fa-cookie-bite"></i> LIÊN HỆ &amp; GHÉ THĂM</p>
-            <h1>Kết Nối Với Little Prince</h1>
+            <h1>Kết Nối Với Maison Mocha</h1>
             <p class="contact-subtitle">"Một chút ngọt ngào cho ngày thật đẹp" — Chúng tôi luôn lắng nghe ý kiến đóng góp và sẵn sàng tư vấn cho bữa tiệc ngọt ngào của bạn.</p>
         </header>
 
@@ -40,7 +40,7 @@
                     <div class="info-icon"><i class="fa-solid fa-phone"></i></div>
                     <div>
                         <strong>Điện thoại hotline</strong>
-                        <p><a href="tel:+84967766472" class="info-link">+84 967 766 472</a> (07:00 - 21:30)</p>
+                        <p><a href="tel:+84903862932" class="info-link">+84 903 862 932</a> (07:00 - 21:30)</p>
                     </div>
                 </div>
 
@@ -48,7 +48,7 @@
                     <div class="info-icon"><i class="fa-solid fa-envelope"></i></div>
                     <div>
                         <strong>Email hỗ trợ</strong>
-                        <p><a href="mailto:botusieudang@gmail.com" class="info-link">botusieudang@gmail.com</a></p>
+                        <p><a href="mailto:bakery@maisonmocha.vn" class="info-link">bakery@maisonmocha.vn</a></p>
                     </div>
                 </div>
 
@@ -61,7 +61,7 @@
                 </div>
 
                 <div class="info-actions">
-                    <a href="tel:+84967766472" class="btn btn-outline-sage"><i class="fa-solid fa-phone"></i> Gọi ngay</a>
+                    <a href="tel:+84903862932" class="btn btn-outline-sage"><i class="fa-solid fa-phone"></i> Gọi ngay</a>
                     <a href="https://maps.google.com/?q=140+Lê+Trọng+Tấn,+Tây+Thạnh,+Tân+Phú,+Hồ+Chí+Minh" target="_blank" rel="noopener" class="btn btn-outline-sage"><i class="fa-solid fa-map-location-dot"></i> Chỉ đường</a>
                 </div>
             </aside>
@@ -70,7 +70,7 @@
             <section class="contact-form-card">
                 <div class="form-header">
                     <h2>Gửi Tin Nhắn Cho Chúng Tôi</h2>
-                    <p class="form-intro">Hãy chọn chủ đề hoặc gửi thắc mắc của bạn. Đội ngũ Little Prince sẽ phản hồi qua email trong thời gian sớm nhất!</p>
+                    <p class="form-intro">Hãy chọn chủ đề hoặc gửi thắc mắc của bạn. Đội ngũ Maison Mocha sẽ phản hồi qua email trong thời gian sớm nhất!</p>
                 </div>
                 
                 <!-- Quick Subject Selection Pills -->
@@ -144,7 +144,7 @@
             </div>
             <div class="map-container">
                 <iframe 
-                    title="Bản đồ chỉ đường tới tiệm bánh The Little Prince"
+                    title="Bản đồ chỉ đường tới tiệm bánh Maison Mocha"
                     src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3919.062495679905!2d106.62629857480535!3d10.806526989343763!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31752be3cbdf119d%3A0xb5b79e27c156e9c4!2zMTQwIEzDqiBUcuG7jW5nIFThuqVuLCBUw6J5IFRo4bqhbmgsIFTDom4gUGjDuiwgVGjDoG5oIHBo4buRIEjhu5MgQ2jDrSBNaW5o!5e0!3m2!1svi!2s!4v1711000000000!5m2!1svi!2s" 
                     width="100%" 
                     height="380" 
@@ -169,7 +169,7 @@
                         <i class="fa-solid fa-chevron-down faq-icon"></i>
                     </summary>
                     <div class="faq-answer">
-                        <p>Có! The Little Prince hỗ trợ giao bánh tươi tận nơi trong toàn bộ khu vực TP. Hồ Chí Minh. Bánh được đóng gói trong thùng giữ nhiệt chuyên dụng và vận chuyển bằng xe máy/ô tô cẩn thận để giữ nguyên hình dáng và độ tươi ngon.</p>
+                        <p>Maison Mocha hiện chỉ giao bánh trong nội thành TP. Hồ Chí Minh. Nếu bạn chưa chắc địa chỉ có thuộc khu vực giao hàng, vui lòng liên hệ tiệm để xác nhận trước khi đặt bánh.</p>
                     </div>
                 </details>
 

@@ -35,6 +35,15 @@ async function loadAccountDetails() {
     }
 
     renderAccountCard(currentUserData);
+    renderAccountCard(currentUserData);
+
+    const profileUrl = new URL(window.location.href);
+
+    if (profileUrl.searchParams.get("complete-profile") === "1") {
+        openEditModal(true);
+        profileUrl.searchParams.delete("complete-profile");
+        window.history.replaceState(window.history.state, "", profileUrl.href);
+    }
     if (new URLSearchParams(location.search).has('change-password')) openPasswordModal();
     if (currentUserData.TaiKhoan?.MustChangePassword) {
         openPasswordModal();
@@ -111,7 +120,9 @@ function renderAccountCard(data) {
         <div class="account-actions">
             <div class="actions-row">
                 <button class="btn btn-primary" onclick="openEditModal()"><i class="fa-solid fa-pen"></i>Chỉnh sửa thông tin</button>
-                <button class="btn btn-outline" onclick="openPasswordModal()"><i class="fa-solid fa-lock"></i>Đổi mật khẩu</button>
+                ${currentUserData?.hasPassword === true
+        ? '<button type="button" class="btn btn-outline" onclick="openPasswordModal()"><i class="fa-solid fa-lock" aria-hidden="true"></i> Đổi mật khẩu</button>'
+        : '<span class="account-login-note">Tài khoản này đăng nhập bằng Google.</span>'}
                 <a href="/orders" class="btn btn-outline"><i class="fa-solid fa-clock-rotate-left"></i>Xem lịch sử đơn hàng</a>
             </div>
             <button class="btn btn-dark actions-logout" onclick="logoutUser()"><i class="fa-solid fa-right-from-bracket"></i>Đăng xuất</button>
@@ -120,7 +131,10 @@ function renderAccountCard(data) {
 }
 
 // Edit Modal Functions
-function openEditModal() {
+function openEditModal(isNewAccount = false) {
+    document.getElementById('editProfileTitle').textContent = isNewAccount
+        ? 'Điền thông tin cá nhân'
+        : 'Chỉnh sửa thông tin cá nhân';
     if (!currentUserData) return;
     document.getElementById('editFullName').value = currentUserData.HoTen;
     document.getElementById('editPhone').value = currentUserData.SDT;
@@ -161,6 +175,8 @@ document.getElementById('editProfileForm').onsubmit = async (e) => {
 
 // Password Modal Functions
 function openPasswordModal() {
+    if (currentUserData?.hasPassword !== true) return;
+
     document.getElementById('changePasswordForm').reset();
     document.getElementById('changePasswordModal').style.display = 'flex';
 }

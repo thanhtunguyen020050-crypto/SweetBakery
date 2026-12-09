@@ -24,11 +24,11 @@ export function renderSidebar(active) {
                 <a
                     class="brand"
                     href="${base}/dashboard"
-                    title="The Little Prince Pâtisserie"
+                    title="Maison Mocha Pâtisserie"
                 >
                     <img
                         src="/admin/assets/brand-logo.png"
-                        alt="The Little Prince Pâtisserie"
+                        alt="Maison Mocha Pâtisserie"
                         class="brand-logo"
                     >
                 </a>
@@ -67,13 +67,13 @@ export function renderSidebar(active) {
 
             </nav>
 
-            <!-- LITTLE PRINCE -->
+            <!-- 	Maison Mocha -->
             <div class="sidebar-story">
 
                 <img
-                    src="/admin/assets/little-prince-sidebar.png"
+                    src="/admin/assets/maison-mocha-sidebar.png"
                     class="sidebar-prince-art"
-                    alt="The Little Prince"
+                    alt="Maison Mocha"
                 >
 
                 <div class="sidebar-quote">
@@ -82,7 +82,7 @@ export function renderSidebar(active) {
                 </div>
 
                 <div class="sidebar-source">
-                    — The Little Prince
+                    — Maison Mocha
                 </div>
 
             </div>

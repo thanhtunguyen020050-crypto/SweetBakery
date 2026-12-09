@@ -1,6 +1,6 @@
 @import url('./matcha-cream.css');
 /* ==========================================================================
-   THE LITTLE PRINCE / SWEET BAKERY - DESIGN SYSTEM & GLOBAL STYLES
+   Maison Mocha / SWEET BAKERY - DESIGN SYSTEM & GLOBAL STYLES
    ========================================================================== */
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap');
 
@@ -710,4 +710,7 @@ img {
 textarea.form-control {
     resize: vertical;
     min-height: 90px;
+}
+.site-footer .footer-bottom {
+    padding-bottom: 90px;
 }

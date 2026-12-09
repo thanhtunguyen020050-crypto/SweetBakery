@@ -1,7 +1,7 @@
 <header class="site-header">
     <div class="container nav-wrap">
         <a href="{{ route('home') }}" class="logo">
-            <span class="logo-script"><img src="{{ asset('admin/assets/brand-logo.png') }}" alt="The Little Prince Logo" width="112" height="55"></span>
+            <span class="logo-script"><img src="{{ asset('admin/assets/brand-logo.png') }}" alt="Maison Mocha Logo" width="112" height="55"></span>
         </a>
 
         <button class="menu-toggle" id="menuToggle" aria-label="Mở menu"><i class="fa-solid fa-bars"></i></button>
@@ -22,7 +22,17 @@
             <a href="{{ route('cart') }}" class="nav-icon-btn" title="Giỏ hàng" aria-label="Giỏ hàng">
                 <i class="fa-solid fa-bag-shopping"></i><span class="badge-count cart-count">0</span>
             </a>
-            <button class="avatar-btn" id="headerAvatarBtn" data-account-role="{{ data_get(request()->attributes->get('account'), 'TaiKhoan.Quyen.MaQ', '') }}" title="Tài khoản"><i class="fa-regular fa-user"></i></button>
+            <button
+            type="button"
+            class="avatar-btn"
+            id="headerAvatarBtn"
+            data-account-role="{{ data_get(request()->attributes->get('account'), 'TaiKhoan.Quyen.MaQ', '') }}"
+            data-has-password="{{ filled(data_get(request()->attributes->get('account'), 'TaiKhoan.MatKhau')) ? '1' : '0' }}"
+            title="Tài khoản"
+            aria-label="Tài khoản"
+        >
+            <i class="fa-regular fa-user" aria-hidden="true"></i>
+            </button>
         </div>
     </div>
 </header>

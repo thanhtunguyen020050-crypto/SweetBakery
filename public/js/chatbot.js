@@ -15,7 +15,7 @@
         'Phiên trò chuyện đã hết hạn. Bạn vui lòng tải lại trang.',
         'Bạn vui lòng nhập câu hỏi tối đa 1.000 ký tự.', 'Bạn vui lòng nhập câu hỏi.',
     ]);
-    const greeting = 'Chào bạn, mình là trợ lý của The Little Prince Pâtisserie. Mình có thể giúp chọn bánh theo hương vị, ngân sách, xem ưu đãi và tra cứu đơn hàng của bạn.';
+    const greeting = 'Chào bạn, mình là trợ lý của Maison Mocha Pâtisserie. Mình có thể giúp chọn bánh theo hương vị, ngân sách, xem ưu đãi và tra cứu đơn hàng của bạn.';
     const scroll = () => { log.scrollTop = log.scrollHeight; };
     function bubble(text, kind = '') {
         const element = document.createElement('div');
@@ -127,7 +127,80 @@
         } catch (error) { loading.remove(); bubble(error.message, 'error'); }
         finally { setBusy(false); }
     }
-    launcher.addEventListener('click', () => toggle(panel.hidden));
+    let drag = null;
+let lastDragEnd = -Infinity;
+const edge = 12;
+
+function placeLauncher(left, top) {
+    const maxLeft = Math.max(edge, window.innerWidth - launcher.offsetWidth - edge);
+    const maxTop = Math.max(edge, window.innerHeight - launcher.offsetHeight - edge);
+
+    Object.assign(launcher.style, {
+        position: 'fixed',
+        left: `${Math.min(maxLeft, Math.max(edge, left))}px`,
+        top: `${Math.min(maxTop, Math.max(edge, top))}px`,
+        right: 'auto',
+        bottom: 'auto',
+        margin: '0',
+    });
+}
+
+launcher.addEventListener('pointerdown', (event) => {
+    if (!panel.hidden || !event.isPrimary || event.button !== 0) return;
+
+    const rect = launcher.getBoundingClientRect();
+
+    drag = {
+        id: event.pointerId,
+        x: event.clientX,
+        y: event.clientY,
+        left: rect.left,
+        top: rect.top,
+        moved: false,
+    };
+
+    launcher.setPointerCapture(event.pointerId);
+});
+
+launcher.addEventListener('pointermove', (event) => {
+    if (!drag || event.pointerId !== drag.id) return;
+
+    const dx = event.clientX - drag.x;
+    const dy = event.clientY - drag.y;
+
+    if (!drag.moved && Math.hypot(dx, dy) < 6) return;
+
+    drag.moved = true;
+    launcher.classList.add('is-dragging');
+    placeLauncher(drag.left + dx, drag.top + dy);
+});
+
+function endDrag(event) {
+    if (!drag || event.pointerId !== drag.id) return;
+
+    if (drag.moved) {
+        lastDragEnd = performance.now();
+    }
+
+    drag = null;
+    launcher.classList.remove('is-dragging');
+}
+
+    launcher.addEventListener('pointerup', endDrag);
+    launcher.addEventListener('pointercancel', endDrag);
+    launcher.addEventListener('lostpointercapture', endDrag);
+
+    launcher.addEventListener('click', (event) => {
+        if (event.detail > 0 && performance.now() - lastDragEnd < 350) return;
+        toggle(panel.hidden);
+    });
+
+    window.addEventListener('resize', () => {
+        if (launcher.style.position !== 'fixed') return;
+
+        const rect = launcher.getBoundingClientRect();
+        placeLauncher(rect.left, rect.top);
+    });
     root.querySelector('[data-chat-close]').addEventListener('click', () => toggle(false));
     root.addEventListener('keydown', event => { if (event.key === 'Escape' && !panel.hidden) toggle(false); });
     form.addEventListener('submit', event => { event.preventDefault(); send(input.value); });

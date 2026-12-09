@@ -45,7 +45,7 @@ class MailService
 
             $mailFromName = $_ENV['MAIL_FROM_NAME']
                 ?? $_SERVER['MAIL_FROM_NAME']
-                ?? 'The Little Prince Pâtisserie';
+                ?? 'Maison Mocha Pâtisserie';
 
 
             /*
@@ -169,7 +169,7 @@ class MailService
             $mail->isHTML(true);
 
             $mail->Subject =
-                'Đặt lại mật khẩu | The Little Prince Pâtisserie';
+                'Đặt lại mật khẩu | Maison Mocha Pâtisserie';
 
             $safeName = htmlspecialchars(
                 $fullName,
@@ -198,7 +198,7 @@ class MailService
         font-weight:normal;
         color:#6f5558;
     ">
-        The Little Prince Pâtisserie
+        Maison Mocha Pâtisserie
     </h2>
 
     <p>
@@ -249,7 +249,7 @@ class MailService
     ">
 
     <small style="color:#999;">
-        The Little Prince Pâtisserie
+        Maison Mocha Pâtisserie
     </small>
 
 </div>

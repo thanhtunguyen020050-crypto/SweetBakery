@@ -1,6 +1,6 @@
 ﻿@extends('layouts.app')
 
-@section('title', 'Sản Phẩm Yêu Thích | The Little Prince Sweet Bakery')
+@section('title', 'Sản Phẩm Yêu Thích | Maison Mocha Pâtisserie')
 
 @section('styles')
     <link rel="stylesheet" href="{{ asset('css/like.css') }}">

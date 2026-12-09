@@ -1,5 +1,5 @@
 ﻿/* =========================================================
-   THE LITTLE PRINCE - PAYMENT PAGE
+   Maison Mocha - PAYMENT PAGE
    FULL VERSION
 ========================================================= */
 
@@ -274,185 +274,128 @@ function updateCustomerInfoView() {
 ========================================================= */
 
 function setupCustomerEditing() {
+    const editBtn = document.getElementById('editInfoBtn');
+    const cancelBtn = document.getElementById('cancelEditBtn');
+    const saveBtn = document.getElementById('saveInfoBtn');
+    const defaultBtn = document.getElementById('useDefaultAddressBtn');
+    const view = document.getElementById('customerInfoView');
+    const editor = document.getElementById('customerInfoForm');
 
-    const editBtn =
-        document.getElementById(
-            'editInfoBtn'
+    const name = document.getElementById('orderFullName');
+    const phone = document.getElementById('orderPhone');
+    const address = document.getElementById('orderAddress');
+    const city = document.getElementById('orderCity');
+    const district = document.getElementById('orderDistrict');
+    const ward = document.getElementById('orderWard');
+    const street = document.getElementById('orderStreet');
+
+    const elements = [
+        editBtn, cancelBtn, saveBtn, defaultBtn, view, editor,
+        name, phone, address, city, district, ward, street
+    ];
+    if (elements.some(element => !element)) return;
+
+    const deliveryAreas = window.MaisonMochaDeliveryAreas ?? {};
+
+    const defaults = {
+        name: name.value.trim(),
+        phone: phone.value.trim(),
+        address: address.value.trim()
+    };
+
+    let selected = { ...defaults };
+
+    district.replaceChildren(
+        new Option('Chọn khu vực', ''),
+        ...Object.keys(deliveryAreas).map(area => new Option(area, area))
+    );
+
+    function updateWards() {
+        const wards = deliveryAreas[district.value] ?? [];
+
+        ward.replaceChildren(
+            new Option(wards.length ? 'Chọn phường' : 'Chọn khu vực trước', ''),
+            ...wards.map(item => new Option(item, item))
         );
 
-    const cancelBtn =
-        document.getElementById(
-            'cancelEditBtn'
-        );
-
-    const saveBtn =
-        document.getElementById(
-            'saveInfoBtn'
-        );
-
-
-    if (!editBtn ||
-        !cancelBtn ||
-        !saveBtn) {
-
-        return;
-
+        ward.disabled = wards.length === 0;
     }
 
+    function fillAddressEditor() {
+        const parts = selected.address.split(',').map(part => part.trim());
 
-    editBtn.addEventListener(
-        'click',
-        () => {
-
-            document
-                .getElementById(
-                    'customerInfoView'
-                )
-                ?.classList.add(
-                    'hidden'
-                );
-
-            document
-                .getElementById(
-                    'customerInfoForm'
-                )
-                ?.classList.remove(
-                    'hidden'
-                );
-
-            editBtn.classList.add(
-                'hidden'
-            );
-
+        if (/^(?:(?:TP\.?|Thành phố)\s*)?Hồ Chí Minh$/iu.test(parts.at(-1) ?? '')) {
+            parts.pop();
         }
-    );
 
+        const savedDistrict = (parts.at(-1) ?? '').replace(/^Quận\s+/iu, '');
+        const savedWard = (parts.at(-2) ?? '').replace(/^Phường\s+/iu, '');
+        const matches = deliveryAreas[savedDistrict]?.includes(savedWard);
 
-    cancelBtn.addEventListener(
-        'click',
-        () => {
+        district.value = matches ? savedDistrict : '';
+        updateWards();
+        ward.value = matches ? savedWard : '';
+        street.value = matches ? parts.slice(0, -2).join(', ') : '';
+    }
 
-            document
-                .getElementById(
-                    'customerInfoForm'
-                )
-                ?.classList.add(
-                    'hidden'
-                );
+    function showSummary() {
+        name.value = selected.name;
+        phone.value = selected.phone;
+        address.value = selected.address;
 
-            document
-                .getElementById(
-                    'customerInfoView'
-                )
-                ?.classList.remove(
-                    'hidden'
-                );
+        updateCustomerInfoView();
+        editor.classList.add('hidden');
+        view.classList.remove('hidden');
+        editBtn.classList.remove('hidden');
+    }
 
-            editBtn.classList.remove(
-                'hidden'
-            );
+    district.addEventListener('change', updateWards);
+    fillAddressEditor();
 
+    editBtn.addEventListener('click', () => {
+        fillAddressEditor();
+        openCustomerEditForm();
+        district.focus();
+    });
+
+    cancelBtn.addEventListener('click', showSummary);
+
+    defaultBtn.addEventListener('click', () => {
+        selected = { ...defaults };
+        showSummary();
+        fillAddressEditor();
+
+        if (!selected.name || !selected.phone || !selected.address) {
+            openCustomerEditForm();
+            showToast('Hồ sơ chưa đủ thông tin nhận hàng. Bạn bổ sung cho đơn này nhé.', 'error');
         }
-    );
+    });
 
+    saveBtn.addEventListener('click', () => {
+        const recipient = name.value.trim();
+        const phoneNumber = phone.value.trim();
+        const streetAddress = street.value.trim();
 
-    saveBtn.addEventListener(
-        'click',
-        () => {
-
-            const fullName =
-                document
-                    .getElementById(
-                        'orderFullName'
-                    )
-                    ?.value
-                    .trim() || '';
-
-
-            const phone =
-                document
-                    .getElementById(
-                        'orderPhone'
-                    )
-                    ?.value
-                    .trim() || '';
-
-
-            const address =
-                document
-                    .getElementById(
-                        'orderAddress'
-                    )
-                    ?.value
-                    .trim() || '';
-
-
-            if (
-                !fullName ||
-                !phone ||
-                !address
-            ) {
-
-                showToast(
-                    'Vui lòng nhập đầy đủ thông tin nhận hàng.',
-                    'error'
-                );
-
-                return;
-
-            }
-
-
-            if (
-                !isValidPhone(phone)
-            ) {
-
-                showToast(
-                    'Số điện thoại không hợp lệ.',
-                    'error'
-                );
-
-                return;
-
-            }
-
-
-            updateCustomerInfoView();
-
-
-            document
-                .getElementById(
-                    'customerInfoForm'
-                )
-                ?.classList.add(
-                    'hidden'
-                );
-
-
-            document
-                .getElementById(
-                    'customerInfoView'
-                )
-                ?.classList.remove(
-                    'hidden'
-                );
-
-
-            editBtn.classList.remove(
-                'hidden'
-            );
-
-
-            showToast(
-                'Đã cập nhật thông tin nhận hàng.',
-                'success'
-            );
-
+        if (!recipient || !streetAddress || !deliveryAreas[district.value]?.includes(ward.value)) {
+            showToast('Vui lòng nhập tên người nhận, địa chỉ và chọn khu vực, phường.', 'error');
+            return;
         }
-    );
 
+        if (!isValidPhone(phoneNumber)) {
+            showToast('Số điện thoại không hợp lệ.', 'error');
+            return;
+        }
+
+        selected = {
+            name: recipient,
+            phone: phoneNumber,
+            address: `${streetAddress}, Phường ${ward.value}, ${district.value}, ${city.value}`
+        };
+
+        showSummary();
+        showToast('Đã lưu địa chỉ nhận hàng cho đơn này.', 'success');
+    });
 }
-
 
 /* =========================================================
    PHONE VALIDATION
@@ -1058,7 +1001,12 @@ async function handleOrderSubmit(
 ) {
 
     event.preventDefault();
+    const customerEditor = document.getElementById('customerInfoForm');
 
+    if (customerEditor && !customerEditor.classList.contains('hidden')) {
+        showToast('Bạn vui lòng lưu thông tin nhận hàng trước khi đặt bánh.', 'error');
+        return;
+    }
 
     console.log(
         'Bắt đầu tạo đơn hàng...'

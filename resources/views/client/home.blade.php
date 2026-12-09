@@ -1,6 +1,5 @@
 @extends('layouts.app')
-
-@section('title', 'Bộ Tứ Siêu Đẳng Pâtisserie - Tiệm Bánh Ngọt Thủ Công')
+@section('title', 'Maison Mocha Pâtisserie - Tiệm Bánh Ngọt Thủ Công')
 
 @section('styles')
     <link rel="stylesheet" href="{{ asset('css/home.css') }}">
@@ -61,9 +60,9 @@
                 <div>
                     <p class="simple-hero__eyebrow">BÁNH NGỌT THỦ CÔNG KIỂU PHÁP</p>
                     <h1>Ngọt ngào vừa đủ,<br>tinh tế đến từng lớp bánh.</h1>
-                    <p>Những chiếc bánh thủ công được chuẩn bị mỗi ngày với sự chỉn chu trong hương vị và hình thức. Bộ Tứ Siêu Đẳng mang đến những khoảnh khắc nhẹ nhàng, ấm áp và đầy cảm hứng.</p>
+                    <p>Những chiếc bánh thủ công được chuẩn bị mỗi ngày với sự chỉn chu trong hương vị và hình thức. Maison Mocha mang đến những khoảnh khắc nhẹ nhàng, ấm áp và đầy cảm hứng.</p>
                     <a href="{{ route('menu') }}" class="btn btn-primary">Khám phá bộ sưu tập</a>
-                    <p><a href="{{ route('about') }}">Về Bộ Tứ Siêu Đẳng</a></p>
+                   
                 </div>
 
                 <div class="simple-hero__photos">
@@ -141,44 +140,35 @@
             <div class="story-image image-frame">
                 
             <img src="{{ asset('assets/theShop.png') }}"
-     alt="Cửa hàng bánh ngọt Bộ Tứ Siêu Đẳng Pâtisserie">
+     alt="Cửa hàng bánh ngọt Maison Mocha Pâtisserie">
 
             </div>
             
         <div class="story-copy">
-            <p class="eyebrow">VỀ CHÚNG TÔI</p>
+        <p class="eyebrow">VỀ CHÚNG TÔI</p>
 
-            <h2>
-                <b>Một góc nhỏ,</b>
-                <b style="color: #88654E;">
-                    ngàn khoảnh khắc ngọt ngào
-                </b>
-            </h2>
+        <h2>
+            <b>Một góc nhỏ,</b><br>
+            <b style="color: #88654E;">ngàn khoảnh khắc ngọt ngào</b>
+        </h2>
 
-            <p>
-                Bộ Tứ Siêu Đẳng ra đời từ niềm yêu thích những chiếc bánh
-                thủ công và mong muốn tạo nên một không gian ấm áp,
-                nơi mọi người có thể tìm thấy niềm vui từ những điều giản dị.
-            </p>
+        <p>
+            Maison Mocha ra đời từ niềm yêu thích những chiếc bánh làm thủ công.
+            Chúng mình muốn mang đến một góc nhỏ ấm áp để bạn thưởng thức
+            chiếc bánh yêu thích và chia sẻ niềm vui cùng người thân.
+        </p>
 
-            <p>
-                Lấy cảm hứng từ nghệ thuật làm bánh Pháp,
-                chúng tôi chăm chút từng hương vị, kết hợp nguyên liệu
-                được tuyển chọn cùng sự sáng tạo để mang đến những
-                chiếc bánh vừa đẹp mắt, vừa trọn vẹn vị ngon.
-            </p>
+        <p>
+            Lấy cảm hứng từ bánh ngọt Pháp, Maison Mocha chăm chút từ lớp cốt bánh
+            đến phần kem và cách trang trí. Bạn có thể chọn một chiếc bánh cho
+            ngày sinh nhật, hoặc đơn giản là cho một buổi chiều muốn ăn chút gì ngọt.
+        </p>
 
-            <p>
-                Với Bộ Tứ Siêu Đẳng, mỗi chiếc bánh không chỉ là món
-                tráng miệng mà còn là cách gửi gắm yêu thương
-                và lưu giữ những khoảnh khắc đáng nhớ.
-            </p>
-
-            <a href="{{ route('about') }}" class="btn btn-primary">
-                Khám phá Bộ Tứ Siêu Đẳng
-                <i class="fa-solid fa-arrow-right"></i>
-            </a>
-        </div>
+        <a href="{{ route('about') }}" class="btn btn-primary">
+            Khám phá Maison Mocha
+            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </a>
+    </div>
 
         </div>
     </section>
@@ -236,7 +226,7 @@
     <section class="why-us section">
         <div class="container">
             <div class="section-heading">
-                <h2>Vì sao chọn Bộ Tứ Siêu Đẳng?</h2>
+                <h2>Vì sao chọn Maison Mocha?</h2>
                 <p><i>Quy trình làm bánh bằng cả trái tim, chú trọng nhất trải nghiệm của bạn.</i></p>
             </div>
 
@@ -287,18 +277,83 @@
 @section('scripts')
     <script src="{{ asset('js/home.js') }}"></script>
     <script>
-        // Bấm ảnh nhỏ thì đổi ảnh lớn, tiêu đề và chú thích của bánh đó
-        const heroButtons = document.querySelectorAll('[data-hero-button]');
-        heroButtons.forEach(button => {
-            button.addEventListener('click', () => {
-                const image = button.querySelector('img');
-                document.getElementById('heroMainImage').src = image.src;
-                document.getElementById('heroMainImage').alt = image.alt;
-                document.querySelectorAll('[data-hero-text]').forEach(text => {
-                    text.hidden = text.dataset.heroText !== button.dataset.heroButton;
+        document.addEventListener('DOMContentLoaded', () => {
+            const mainImage = document.getElementById('heroMainImage');
+            const buttons = [...document.querySelectorAll('[data-hero-button]')];
+            const descriptions = document.querySelectorAll('[data-hero-text]');
+
+            if (!mainImage || buttons.length === 0) return;
+
+            let activeIndex = Math.max(0, buttons.findIndex(
+                button => button.classList.contains('active')
+            ));
+            let startX = null;
+
+            function showCake(index) {
+                activeIndex = (index + buttons.length) % buttons.length;
+
+                const selectedButton = buttons[activeIndex];
+                const selectedImage = selectedButton.querySelector('img');
+
+                mainImage.src = selectedImage.src;
+                mainImage.alt = selectedImage.alt;
+
+                descriptions.forEach(description => {
+                    description.hidden =
+                        description.dataset.heroText !== selectedButton.dataset.heroButton;
                 });
-                heroButtons.forEach(item => item.classList.remove('active'));
-                button.classList.add('active');
+
+                buttons.forEach(button => {
+                    const selected = button === selectedButton;
+                    button.classList.toggle('active', selected);
+                    button.setAttribute('aria-pressed', String(selected));
+                });
+
+                if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                    mainImage.getAnimations().forEach(animation => animation.cancel());
+                    mainImage.animate(
+                        [
+                            { opacity: 0.55, transform: 'translateY(5px)' },
+                            { opacity: 1, transform: 'translateY(0)' }
+                        ],
+                        { duration: 200, easing: 'ease-out' }
+                    );
+                }
+            }
+
+            buttons.forEach((button, index) => {
+                button.setAttribute('aria-pressed', String(index === activeIndex));
+
+                button.addEventListener('click', () => showCake(index));
+
+                button.addEventListener('pointerenter', event => {
+                    if (event.pointerType === 'mouse' && index !== activeIndex) {
+                        showCake(index);
+                    }
+                });
+            });
+
+            mainImage.draggable = false;
+
+            mainImage.addEventListener('pointerdown', event => {
+                if (!event.isPrimary || event.button !== 0) return;
+                startX = event.clientX;
+                mainImage.setPointerCapture(event.pointerId);
+            });
+
+            mainImage.addEventListener('pointerup', event => {
+                if (!event.isPrimary || startX === null) return;
+
+                const distance = event.clientX - startX;
+                startX = null;
+
+                if (Math.abs(distance) >= 45) {
+                    showCake(activeIndex + (distance < 0 ? 1 : -1));
+                }
+            });
+
+            mainImage.addEventListener('pointercancel', () => {
+                startX = null;
             });
         });
     </script>

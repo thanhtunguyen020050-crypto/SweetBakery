@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
-    <title>@yield('title', 'Bộ Tứ Siêu Đẳng Pâtisserie - Tiệm Bánh Ngọt Thủ Công')</title>
+    <title>@yield('title', 'Maison Mocha Pâtisserie - Tiệm Bánh Ngọt Thủ Công')</title>
 
 
     <!-- Google Fonts & Style -->

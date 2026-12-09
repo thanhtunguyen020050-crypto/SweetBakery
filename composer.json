@@ -1,7 +1,7 @@
 {
     "name": "bakery-shop/laravel",
     "type": "project",
-    "description": "The Little Prince Bakery Shop - Laravel",
+    "description": "Maison Mocha Bakery Shop - Laravel",
     "license": "MIT",
     "require": {
         "php": "^8.2",

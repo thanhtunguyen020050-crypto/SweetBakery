@@ -1,8 +1,7 @@
 const API_BASE = "/api/auth";
 
 const GOOGLE_CLIENT_ID =
-    "729338445111-q9160un222f6m91aso16o1jgu6bmv1lj.apps.googleusercontent.com";
-
+    document.querySelector('meta[name="google-client-id"]')?.content?.trim() ?? "";
 
 /* ==========================================
    HELPERS
@@ -449,30 +448,24 @@ if (registerForm) {
 
             try {
 
-                await apiRequest(
-                    "register",
-                    {
-                        fullName,
-                        email,
-                        password
-                    }
-                );
+                const result = await apiRequest("register", {
+                fullName,
+                email,
+                password
+            });
 
+            saveUser(result.user, false);
 
-                showMessage(
-                    message,
-                    "Đăng ký thành công. Đang chuyển đến trang đăng nhập...",
-                    "success"
-                );
+            showMessage(
+                message,
+                "Tạo tài khoản thành công. Bạn có thể bổ sung thông tin cá nhân.",
+                "success"
+            );
+            window.location.href = "/account-info?complete-profile=1";
 
-
-                setTimeout(
-                    () => {
-                        window.location.href =
-                            "/login";
-                    },
-                    1000
-                );
+            setTimeout(() => {
+                window.location.href = "/account-info?complete-profile=1";
+            }, 700);
 
             } catch (error) {
 

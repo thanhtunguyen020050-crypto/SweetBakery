@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'AI Dự báo doanh thu | The Little Prince')
+@section('title', 'AI Dự báo doanh thu | Maison Mocha')
 
 @section('styles')
     <link rel="stylesheet" href="{{ asset('admin/css/forecast.css') }}">

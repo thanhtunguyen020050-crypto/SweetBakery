@@ -47,3 +47,11 @@
     .strawberry-chat__form input { font-size:16px; }
 }
 @media(prefers-reduced-motion:reduce) { .strawberry-chat button { transition:none; } }
+.strawberry-chat__launcher {
+    touch-action: none;
+    cursor: grab;
+}
+
+.strawberry-chat__launcher.is-dragging {
+    cursor: grabbing;
+}

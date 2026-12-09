@@ -18,7 +18,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (newsletterForm) {
         newsletterForm.addEventListener("submit", event => {
             event.preventDefault();
-            showToast("Cảm ơn bạn đã quan tâm Bộ Tứ Siêu Đẳng! ♥", "success");
+            showToast("Cảm ơn bạn đã quan tâm Maison Mocha! ♥", "success");
             newsletterForm.reset();
         });
     }
@@ -224,7 +224,7 @@ function renderFallbackProducts(container) {
 function renderProductCard(product, index = 0) {
     const maSP = product.MaSP || product._id || `BK0${index + 1}`;
 
-    const tenSP = product.TenSP || 'Bánh ngọt Bộ Tứ Siêu Đẳng';
+    const tenSP = product.TenSP || 'Bánh ngọt Maison Mocha';
 
     const moTa = product.MoTa ||
         'Hương vị ngọt ngào chế tác thủ công mỗi sáng.';
