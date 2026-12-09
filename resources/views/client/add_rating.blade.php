@@ -1,6 +1,6 @@
 ﻿@extends('layouts.app')
 
-@section('title', 'Đánh giá sản phẩm | The Little Prince Sweet Bakery')
+@section('title', 'Đánh giá sản phẩm | Maison Mocha Pâtisserie')
 
 @section('styles')
     <link rel="stylesheet" href="{{ asset('css/add_rating.css') }}">

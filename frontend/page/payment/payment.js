@@ -1,5 +1,5 @@
 /* =========================================================
-   THE LITTLE PRINCE - PAYMENT PAGE
+   Maison Mocha - PAYMENT PAGE
    FULL VERSION
 ========================================================= */
 

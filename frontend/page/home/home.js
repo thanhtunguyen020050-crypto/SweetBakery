@@ -17,7 +17,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (newsletterForm) {
         newsletterForm.addEventListener("submit", event => {
             event.preventDefault();
-            showToast("Cảm ơn bạn đã đăng ký nhận tin từ Little Prince! ♥", "success");
+            showToast("Cảm ơn bạn đã đăng ký nhận tin từ Maison Mocha! ♥", "success");
             newsletterForm.reset();
         });
     }
@@ -191,7 +191,7 @@ function renderFallbackProducts(container) {
 
 function renderProductCard(product, index = 0) {
     const maSP = product.MaSP || product._id || `BK0${index + 1}`;
-    const tenSP = product.TenSP || 'Bánh ngọt Little Prince';
+    const tenSP = product.TenSP || 'Bánh ngọt Maison Mocha';
     const moTa = product.MoTa || 'Hương vị ngọt ngào chế tác thủ công mỗi sáng.';
     const imgUrl = resolveImageUrl(product.HinhAnh, index);
     

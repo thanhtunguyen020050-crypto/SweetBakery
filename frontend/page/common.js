@@ -1,6 +1,6 @@
 
 /**
- * Common Frontend Script - The Little Prince / Sweet Bakery
+ * Common Frontend Script - Maison Mocha / Sweet Bakery
  * Provides API client, Session, Cart, Favorites, Header/Footer controls, and UI Helpers.
  */
 

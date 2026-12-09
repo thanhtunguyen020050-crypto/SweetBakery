@@ -1,7 +1,7 @@
 
 /**
  * =========================================================
- * THE LITTLE PRINCE
+ * Maison Mocha
  * ADD RATING PAGE
  *
  * Chức năng:

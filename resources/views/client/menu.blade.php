@@ -1,6 +1,6 @@
 ﻿@extends('layouts.app')
 
-@section('title', 'Thực Đơn Bánh Ngọt | The Little Prince Sweet Bakery')
+@section('title', 'Thực Đơn Bánh Ngọt | Maison Mocha Pâtisserie')
 
 @section('styles')
     <link rel="stylesheet" href="{{ asset('css/menu.css') }}">

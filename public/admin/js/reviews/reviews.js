@@ -17,7 +17,7 @@ page.innerHTML = `
 </section>
 <div class="modal hidden" id="replyModal" role="dialog" aria-modal="true" aria-labelledby="replyTitle">
   <div class="modal-card review-modal-card">
-    <div class="modal-head"><div><div class="panel-eyebrow">THE LITTLE PRINCE</div><h2 id="replyTitle">Phản hồi khách hàng</h2></div><button type="button" class="modal-close" id="closeReply" aria-label="Đóng">×</button></div>
+    <div class="modal-head"><div><div class="panel-eyebrow">Maison Mocha</div><h2 id="replyTitle">Phản hồi khách hàng</h2></div><button type="button" class="modal-close" id="closeReply" aria-label="Đóng">×</button></div>
     <div id="originalReview" class="original-review"></div>
     <form id="replyForm">
       <div class="form-group"><label for="replyText">Nội dung phản hồi *</label><textarea id="replyText" rows="5" maxlength="2000" required placeholder="Cảm ơn bạn đã chia sẻ trải nghiệm với cửa hàng..."></textarea><small id="replyCount" class="field-hint">0/2000 ký tự</small></div>

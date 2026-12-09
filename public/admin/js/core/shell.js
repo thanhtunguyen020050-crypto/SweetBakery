@@ -95,7 +95,7 @@ export function mountShell({
 
 
                     <div class="footer-note">
-                        The Little Prince Pâtisserie
+                        Maison Mocha Pâtisserie
                         · Admin Panel
                     </div>
 

@@ -1,6 +1,6 @@
 
 /**
- * Common Frontend Script - The Little Prince / Sweet Bakery
+ * Common Frontend Script - Maison Mocha / Sweet Bakery
  * Provides API client, Session, Cart, Favorites, Header/Footer controls, and UI Helpers.
  */
 
@@ -887,15 +887,20 @@ function setupHeader(
             avatarEl.title = 'Tài khoản Admin';
             avatarEl.setAttribute('aria-label', 'Tài khoản Admin');
             window.PatisserieAccountMenu?.(avatarEl);
-        } else if (role || (role === undefined && user)) {
-            avatarEl.textContent = (user?.fullName || user?.email || 'U').charAt(0).toUpperCase();
-            avatarEl.title = user?.fullName || user?.email || 'Tài khoản';
-            avatarEl.onclick = () => window.location.assign('/account-info');
-        } else {
-            avatarEl.innerHTML = '<i class="fa-regular fa-user"></i>';
-            avatarEl.title = 'Đăng nhập';
-            avatarEl.onclick = () => window.location.assign('/login');
-        }
+        }  else if (role || (role === undefined && user)) {
+    avatarEl.textContent = (user?.fullName || user?.email || 'U').charAt(0).toUpperCase();
+    avatarEl.title = user?.fullName || user?.email || 'Tài khoản';
+
+                if (role === 'KH' && typeof window.PatisserieAccountMenu === 'function') {
+                window.PatisserieAccountMenu(avatarEl);
+                } else {
+                avatarEl.onclick = () => window.location.assign('/account-info');
+            }
+            } else {
+                avatarEl.innerHTML = '<i class="fa-regular fa-user"></i>';
+                avatarEl.title = 'Đăng nhập';
+                avatarEl.onclick = () => window.location.assign('/login');
+            }
     }
 
     document

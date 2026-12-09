@@ -1,6 +1,6 @@
 ﻿@extends('layouts.app')
 
-@section('title', 'Thanh Toán | The Little Prince Sweet Bakery')
+@section('title', 'Thanh toán | Maison Mocha Pâtisserie')
 
 @section('styles')
     <link rel="stylesheet" href="{{ asset('css/payment.css') }}">
@@ -69,12 +69,17 @@
 
                             <i class="fa-solid fa-pen"></i>
 
-                            Chỉnh sửa
+                            Giao đến địa chỉ khác
 
                         </button>
 
                     </div>
 
+
+                    <button type="button" id="useDefaultAddressBtn"
+                            class="btn btn-light" style="margin-bottom: 12px;">
+                        Dùng địa chỉ mặc định
+                    </button>
 
                     <!-- THÔNG TIN HIỂN THỊ -->
 
@@ -161,18 +166,34 @@
 
 
                         <div class="form-group">
-
-                            <label for="orderAddress">
-                                Địa chỉ nhận bánh *
-                            </label>
-
-                            <textarea
-                                id="orderAddress"
-                                class="form-control"
-                                rows="3"
-                                placeholder="Số nhà, tên đường, phường/xã, quận/huyện, tỉnh/TP"></textarea>
-
+                            <label for="orderCity">Tỉnh/Thành phố</label>
+                            <select id="orderCity" class="form-control">
+                                <option value="TP. Hồ Chí Minh">TP. Hồ Chí Minh</option>
+                            </select>
+                            <small>Maison Mocha chỉ giao bánh trong nội thành TP. Hồ Chí Minh.</small>
                         </div>
+
+                        <div class="form-group">
+                            <label for="orderDistrict">Khu vực / quận cũ</label>
+                            <select id="orderDistrict" class="form-control">
+                                <option value="">Chọn khu vực</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="orderWard">Phường</label>
+                            <select id="orderWard" class="form-control" disabled>
+                                <option value="">Chọn khu vực trước</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="orderStreet">Số nhà, tên đường, hẻm *</label>
+                            <textarea id="orderStreet" class="form-control"
+                                      rows="3" autocomplete="street-address"></textarea>
+                        </div>
+
+                        <input type="hidden" id="orderAddress">
 
 
                         <div class="form-actions">
@@ -640,5 +661,6 @@
 @endsection
 
 @section('scripts')
-    <script src="{{ asset('js/payment.js') }}"></script>
+    <script src="{{ asset('js/delivery-areas.js') }}?v=2"></script>
+    <script src="{{ asset('js/payment.js') }}?v=2"></script>
 @endsection

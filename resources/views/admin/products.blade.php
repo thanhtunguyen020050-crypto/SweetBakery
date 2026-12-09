@@ -1,6 +1,6 @@
 ﻿@extends('layouts.admin')
 
-@section('title', 'Quản lý sản phẩm | The Little Prince')
+@section('title', 'Quản lý sản phẩm | Maison Mocha')
 
 
 @section('scripts')

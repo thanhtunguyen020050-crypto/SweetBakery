@@ -1,6 +1,6 @@
 /* =========================================================
    CART PAGE
-   The Little Prince Sweet Bakery
+   Maison Mocha Pâtisserie
 ========================================================= */
 
 let pendingDeleteIndex = null;

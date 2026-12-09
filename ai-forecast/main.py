@@ -10,7 +10,7 @@ from pymongo.errors import PyMongoError
 
 from train_model import DataError, SOURCE, model_dir, mongo_client, recursive_forecast
 
-app = FastAPI(title='Little Prince Revenue Forecast', docs_url=None, redoc_url=None, openapi_url=None)
+app = FastAPI(title='Maison Mocha Revenue Forecast', docs_url=None, redoc_url=None, openapi_url=None)
 
 
 def authorize(request: Request):

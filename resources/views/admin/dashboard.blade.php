@@ -1,6 +1,6 @@
 ﻿@extends('layouts.admin')
 
-@section('title', 'Tổng quan | The Little Prince')
+@section('title', 'Tổng quan | Maison Mocha')
 
 @section('styles')
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
