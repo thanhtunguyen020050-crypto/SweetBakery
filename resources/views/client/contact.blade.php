@@ -40,7 +40,7 @@
                     <div class="info-icon"><i class="fa-solid fa-phone"></i></div>
                     <div>
                         <strong>Điện thoại hotline</strong>
-                        <p><a href="tel:+84903862932" class="info-link">+84 903 862 932</a> (07:00 - 21:30)</p>
+                        <p><a href="tel:+84967766472" class="info-link">+84 967 766 472</a> (07:00 - 21:30)</p>
                     </div>
                 </div>
 
@@ -48,7 +48,7 @@
                     <div class="info-icon"><i class="fa-solid fa-envelope"></i></div>
                     <div>
                         <strong>Email hỗ trợ</strong>
-                        <p><a href="mailto:bakery@maisonmocha.vn" class="info-link">bakery@maisonmocha.vn</a></p>
+                        <p><a href="mailto:thanhtunguyen020050@gmail.com" class="info-link">thanhtunguyen020050@gmail.com</a></p>
                     </div>
                 </div>
 
@@ -61,7 +61,7 @@
                 </div>
 
                 <div class="info-actions">
-                    <a href="tel:+84903862932" class="btn btn-outline-sage"><i class="fa-solid fa-phone"></i> Gọi ngay</a>
+                    <a href="tel:+84967766472" class="btn btn-outline-sage"><i class="fa-solid fa-phone"></i> Gọi ngay</a>
                     <a href="https://maps.google.com/?q=140+Lê+Trọng+Tấn,+Tây+Thạnh,+Tân+Phú,+Hồ+Chí+Minh" target="_blank" rel="noopener" class="btn btn-outline-sage"><i class="fa-solid fa-map-location-dot"></i> Chỉ đường</a>
                 </div>
             </aside>

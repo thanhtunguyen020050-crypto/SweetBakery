@@ -72,7 +72,6 @@ Route::prefix('auth')->group(function () {
 Route::prefix('admin')->name('admin.')->middleware(\App\Http\Middleware\EnsureAccount::class . ':admin')->group(function () {
     Route::get('/', [AdminDashboardController::class, 'index'])->name('dashboard');
     Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard.index');
-    Route::get('/forecast', [\App\Http\Controllers\Admin\ForecastController::class, 'index'])->name('forecast');
     Route::get('/product-recommendations', [\App\Http\Controllers\Admin\ProductRecommendationController::class, 'index'])->name('product-recommendations');
     Route::get('/products', [AdminProductController::class, 'index'])->name('products');
     Route::get('/categories', [AdminCategoryController::class, 'index'])->name('categories');

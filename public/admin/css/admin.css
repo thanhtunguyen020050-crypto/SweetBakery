@@ -2174,3 +2174,12 @@ th {
     line-height: 1.5;
     overflow-wrap: anywhere;
 }
+
+/* Con số hiển thị chữ số thường (Georgia mặc định dùng số kiểu cổ, chữ số lên xuống không đều) */
+.kpi-value,
+.chart-summary strong {
+    font-family: Inter, Arial, sans-serif;
+    font-weight: 600;
+    font-variant-numeric: lining-nums tabular-nums;
+    letter-spacing: -0.01em;
+}

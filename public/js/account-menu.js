@@ -3,7 +3,8 @@
         store: '<path d="M3 10v11h18V10M3 3h18l1 7a3 3 0 0 1-5 2 3 3 0 0 1-5 0 3 3 0 0 1-5 0 3 3 0 0 1-5-2l1-7Z"/><path d="M9 21v-7h6v7"/>',
         user: '<circle cx="12" cy="8" r="4"/><path d="M4 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2"/>',
         'key-round': '<circle cx="16" cy="8" r="5"/><path d="m12.5 11.5-9 9H2v-4l3-3h3v-3h3M16 7h.01"/>',
-        'log-out': '<path d="M9 21H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5M16 17l5-5-5-5M21 12H9"/>',
+        'clipboard-list': '<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M12 11h4M12 16h4M8 11h.01M8 16h.01"/>',
+        'log-out':'<path d="M9 21H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5M16 17l5-5-5-5M21 12H9"/>',
         'layout-dashboard': '<rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/>',
     };
 
@@ -43,6 +44,9 @@
             menu.innerHTML = `
                 <a href="/account-info">
                     ${icon('user')}<span>Xem tài khoản</span>
+                </a>
+                <a href="/orders">
+                    ${icon('clipboard-list')}<span>Đơn hàng của tôi</span>
                 </a>
                 ${canChangePassword ? changePasswordLink : ''}
             `;

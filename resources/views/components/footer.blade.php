@@ -45,11 +45,11 @@
             </p>
             <p>
                 <i class="fa-solid fa-phone" aria-hidden="true"></i>
-                +84 903 862 932
+                +84 967 766 472
             </p>
             <p>
                 <i class="fa-solid fa-envelope" aria-hidden="true"></i>
-                bakery@maisonmocha.vn
+                thanhtunguyen020050@gmail.com
             </p>
         </div>
     </div>
