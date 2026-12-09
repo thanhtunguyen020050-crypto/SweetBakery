@@ -36,8 +36,20 @@ final class EnsureAccount
                 ? response()->json(['success' => false, 'message' => 'Vui lòng đăng nhập.'], 401)
                 : redirect()->route('login');
         }
-        if ($required === 'admin' && ($user['TaiKhoan']['Quyen']['MaQ'] ?? '') !== 'MN') {
-            return response()->json(['success' => false, 'message' => 'Bạn không có quyền quản trị.'], 403);
+        $role = $user['TaiKhoan']['Quyen']['MaQ'] ?? '';
+
+        if ($required === 'admin' && !in_array($role, ['MN', 'QT'], true)) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Bạn không có quyền truy cập khu vực Admin.',
+            ], 403);
+        }
+
+        if ($required === 'superadmin' && $role !== 'QT') {
+            return response()->json([
+                'success' => false,
+                'message' => 'Chức năng này chỉ dành cho quản trị viên.',
+            ], 403);
         }
         if ($user && !empty($user['TaiKhoan']['MustChangePassword'])
             && !$request->is('api/auth/change-password', 'api/auth/logout')

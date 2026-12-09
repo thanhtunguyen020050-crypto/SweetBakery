@@ -8,9 +8,10 @@
     <link rel="stylesheet" href="{{ asset('css/account-menu.css') }}">
     @yield('styles')
 </head>
-<body>
-<script src="{{ asset('js/account-menu.js') }}"></script>
+<body data-account-role="{{ data_get(request()->attributes->get('account'), 'TaiKhoan.Quyen.MaQ', '') }}">
+</html>
+<body data-account-role="{{ data_get(request()->attributes->get('account'), 'TaiKhoan.Quyen.MaQ', '') }}">
+    <script src="{{ asset('js/account-menu.js') }}"></script>
     @yield('content')
     @yield('scripts')
 </body>
-</html>

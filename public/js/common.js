@@ -882,7 +882,7 @@ function setupHeader(
 
         // The Laravel header provides the role from the verified server session.
         const role = avatarEl.dataset.accountRole;
-        if (role === 'MN') {
+        if (role === 'MN' || role === 'QT')  {
             avatarEl.innerHTML = '<i class="fa-regular fa-user"></i>';
             avatarEl.title = 'Tài khoản Admin';
             avatarEl.setAttribute('aria-label', 'Tài khoản Admin');

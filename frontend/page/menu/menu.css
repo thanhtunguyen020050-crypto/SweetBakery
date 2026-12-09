@@ -1611,3 +1611,102 @@ select.form-control {
     }
 
 }
+/* Sidebar quản trị Maison Mocha */
+.admin-layout .sidebar {
+    background: linear-gradient(160deg, #9d576e 0%, #814259 100%);
+}
+
+.admin-layout .sidebar-story {
+    display: none;
+}
+
+.admin-layout .sidebar .nav-item.active {
+    background: #f4dce5;
+    color: #572c3b;
+    font-weight: 600;
+}
+
+.admin-layout .sidebar .nav-item:not(.active):hover {
+    background: rgba(255, 255, 255, .12);
+    color: #fff;
+    transform: none;
+}
+
+.admin-layout .sidebar .nav-item:focus-visible,
+.admin-layout .sidebar-toggle:focus-visible {
+    outline: 2px solid #fff2f7;
+    outline-offset: -3px;
+}
+
+@media (min-width: 701px) {
+    .admin-layout .sidebar {
+        height: 100dvh;
+        padding: 14px 12px 10px;
+    }
+
+    .admin-layout .sidebar-top {
+        margin-bottom: 10px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid rgba(255, 255, 255, .2);
+    }
+
+    .admin-layout .sidebar-top .brand {
+        min-height: 70px;
+        padding: 6px 32px 6px 8px;
+    }
+
+    .admin-layout .sidebar-top .brand-logo {
+        max-width: 150px;
+    }
+
+    .admin-layout .sidebar-top .sidebar-toggle {
+        top: 50%;
+        right: 0;
+        width: 26px;
+        height: 30px;
+        border: 1px solid rgba(255, 255, 255, .28);
+        border-radius: 8px;
+        background: rgba(255, 255, 255, .12);
+        color: #fff9fc;
+        box-shadow: none;
+        font-size: 20px;
+        line-height: 1;
+    }
+
+    .admin-layout .sidebar .nav {
+        gap: 3px;
+        padding: 2px 4px 8px 0;
+        scrollbar-width: thin;
+        scrollbar-color: #d29aab transparent;
+    }
+
+    .admin-layout .sidebar .nav-item {
+        min-height: 38px;
+        gap: 9px;
+        padding: 7px 10px;
+        border-radius: 8px;
+    }
+
+    .admin-layout .sidebar .nav-label {
+        font-size: 13px;
+    }
+
+    .admin-layout.sidebar-collapsed .sidebar-top .brand {
+        min-height: 42px;
+        padding: 4px 0;
+    }
+
+    .admin-layout.sidebar-collapsed .sidebar-top .brand-logo {
+        max-width: 53px;
+    }
+
+    .admin-layout.sidebar-collapsed .sidebar-top .sidebar-toggle {
+        position: static;
+        margin: 4px auto 0;
+        transform: none;
+    }
+
+    .admin-layout.sidebar-collapsed .sidebar .nav-item {
+        padding-inline: 0;
+    }
+}

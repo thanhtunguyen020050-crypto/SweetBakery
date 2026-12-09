@@ -219,20 +219,32 @@ abstract class BaseCrudService
         if ($existing && (!$old || (string) $existing['_id'] !== (string) $old['_id'])) {
             throw new \InvalidArgumentException('Email đã được sử dụng.');
         }
-        $data['Email'] = $email;
-        $role = $data['TaiKhoan']['Quyen']['MaQ'] ?? $old['TaiKhoan']['Quyen']['MaQ'] ?? ($customer ? 'KH' : 'NV');
-        if (!in_array($role, $customer ? ['KH'] : ['MN', 'NV'], true)) throw new \InvalidArgumentException('Quyền tài khoản không hợp lệ.');
-        // Dùng dotted paths để sửa email mà không xóa hash, quyền và mã tài khoản cũ.
+                $data['Email'] = $email;
         unset($data['TaiKhoan']);
-        $data['TaiKhoan.Email'] = $email;
-        $data['TaiKhoan.Quyen'] = ['MaQ' => $role, 'TenQ' => $role === 'MN' ? 'Quản trị viên' : ($customer ? 'Khách hàng' : 'Nhân viên')];
-        if ($password !== '') $data['TaiKhoan.MatKhau'] = password_hash($password, PASSWORD_DEFAULT);
-        if (!$code) {
-            $data['TaiKhoan'] = ['Email' => $email, 'MatKhau' => $data['TaiKhoan.MatKhau'], 'Quyen' => $data['TaiKhoan.Quyen']];
-            unset($data['TaiKhoan.Email'], $data['TaiKhoan.MatKhau'], $data['TaiKhoan.Quyen']);
-            // prepare() của module sẽ hash mật khẩu một lần.
-            $data['TaiKhoan']['MatKhau'] = $password;
+
+        if ($code === null) {
+            $data['TaiKhoan'] = [
+                'Email' => $email,
+                'MatKhau' => $password,
+                'Quyen' => $customer
+                    ? ['MaQ' => 'KH', 'TenQ' => 'Khách hàng']
+                    : ['MaQ' => 'MN', 'TenQ' => 'Nhân viên'],
+            ];
+
+            if (!$customer) {
+                $data['ChucVu'] = 'Nhân viên';
+            }
+
+            // prepare() sẽ băm mật khẩu trước khi lưu tài khoản mới.
+            return $data;
         }
+
+        $data['TaiKhoan.Email'] = $email;
+
+        if ($password !== '') {
+            $data['TaiKhoan.MatKhau'] = password_hash($password, PASSWORD_DEFAULT);
+        }
+
         return $data;
     }
 

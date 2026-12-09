@@ -9,7 +9,9 @@ import {
 
 mountShell({
     active: 'dashboard',
-    title: 'Xin chào, Admin',
+    title: document.body.dataset.accountRole === 'QT'
+    ? 'Xin chào, Admin'
+    : 'Xin chào, Nhân viên',
     subtitle:
         'Tổng quan hoạt động cửa hàng bánh hôm nay.'
 });
@@ -17,6 +19,8 @@ mountShell({
 
 const page =
     document.getElementById('pageContent');
+    const overview = await request('/admin/dashboard', { method: 'GET' });
+const canViewRevenue = overview.data.canViewRevenue === true;
 
 
 /* =========================
@@ -589,7 +593,12 @@ page.innerHTML = `
 /* =========================
    MOCK DATA
 ========================= */
-
+if (!canViewRevenue) {
+    document.getElementById('totalRevenue')?.closest('article')?.remove();
+    document.getElementById('monthRevenue')?.closest('article')?.remove();
+    page.querySelector('.revenue-card')?.remove();
+    page.querySelector('.quick-panel').style.gridColumn = '1 / -1';
+}
 const mockDashboard = {
 
     success: true,
@@ -1018,41 +1027,16 @@ function renderOrders(items) {
 ========================= */
 
 async function loadDashboard() {
+    const data = overview.data;
+    if (canViewRevenue) {
+        document.getElementById('totalRevenue').textContent =
+        money(data.totalRevenue ?? 0);
 
-    const result =
-        await request(
-            '/admin/dashboard',
-            {},
-            mockDashboard
-        );
-
-
-    const data =
-        result.data;
-
-
-    document.getElementById(
-        'totalRevenue'
-    ).textContent =
-        money(
-            data.totalRevenue
-            ?? data.revenue
-        );
-
-
-    document.getElementById(
-        'monthRevenue'
-    ).textContent =
-        money(
-            data.monthRevenue
-            ?? 0
-        );
-
-
+        document.getElementById('monthRevenue').textContent =
+        money(data.monthRevenue ?? 0);
+    }
     const counts =
         data.counts || {};
-
-
     document.getElementById(
         'productCount'
     ).textContent =
@@ -1145,7 +1129,9 @@ async function loadRevenue(type, from = '', to = '') {
 /* =========================
    TAB EVENTS
 ========================= */
-
+if (canViewRevenue) {
+    document
+        .querySelectorAll('.chart-tab')
 document
     .querySelectorAll(
         '.chart-tab'
@@ -1225,10 +1211,8 @@ document
 
 
 document
-    .getElementById(
-        'applyRange'
-    )
-    .addEventListener(
+    .getElementById('applyRange')
+    ?.addEventListener(
         'click',
         () => {
 
@@ -1271,7 +1255,8 @@ document
 
         }
     );
-
-
+}
 loadDashboard();
-loadRevenue('7days');
+if (canViewRevenue) {
+    loadRevenue('7days');
+}

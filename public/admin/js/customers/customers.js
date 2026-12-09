@@ -33,8 +33,8 @@ page.innerHTML = `
     </div>
     <div class="table-wrap">
       <table class="customers-table">
-        <thead><tr><th>Mã KH</th><th>Họ tên</th><th>Email</th><th>SĐT</th><th>Địa chỉ</th><th>Ngày đăng ký</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>
-        <tbody id="tbody"><tr><td colspan="8" class="empty">Đang tải dữ liệu...</td></tr></tbody>
+        <thead><tr><th>Mã KH</th><th>Họ tên</th><th>Ngày đăng ký</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>
+        <tbody id="tbody"><tr><td colspan="5" class="empty">Đang tải dữ liệu...</td></tr></tbody>
       </table>
     </div>
   </section>`;
@@ -53,10 +53,10 @@ async function load() {
     const result = await request('/admin/customers?search=' + encodeURIComponent(document.getElementById('searchInput').value.trim()) + '&status=' + encodeURIComponent(document.getElementById('statusFilter').value));
     if (!result) return;
     const items = result?.data?.items ?? result?.data ?? [];
-    tbody.innerHTML = items.length ? items.map(item => `<tr><td><strong>${esc(item.MaKH)}</strong></td><td>${esc(item.HoTen)}</td><td>${esc(item.Email)}</td><td>${esc(item.SDT)}</td><td>${esc(item.DiaChi)}</td><td>${shortDate(item.NgayDangKy)}</td><td class="customer-status ${item.TrangThai === 'Hoạt động' ? 'is-active' : 'is-locked'}">${statusBadge(item.TrangThai)}</td><td><div class="table-actions"><button type="button" class="btn customer-action-icon" data-edit="${esc(item.MaKH)}" title="Sửa khách hàng" aria-label="Sửa khách hàng">${customerIcon('pencil')}</button><button type="button" class="btn customer-action-icon" data-lock="${esc(item.MaKH)}" data-status="${esc(item.TrangThai)}" title="${item.TrangThai === 'Hoạt động' ? 'Khóa tài khoản' : 'Mở khóa tài khoản'}" aria-label="${item.TrangThai === 'Hoạt động' ? 'Khóa tài khoản' : 'Mở khóa tài khoản'}">${customerIcon(item.TrangThai === 'Hoạt động' ? 'lock' : 'lock-open')}</button><button type="button" class="btn customer-action-icon btn-danger" data-delete="${esc(item.MaKH)}" title="Xóa khách hàng" aria-label="Xóa khách hàng">${customerIcon('trash-2')}</button></div></td></tr>`).join('') :
-      `<tr><td colspan="8" class="empty">Không có dữ liệu</td></tr>`;
+    tbody.innerHTML = items.length ? items.map(item => `<tr><td><strong>${esc(item.MaKH)}</strong></td><td>${esc(item.HoTen)}</td><td>${shortDate(item.NgayDangKy)}</td><td class="customer-status ${item.TrangThai === 'Hoạt động' ? 'is-active' : 'is-locked'}">${statusBadge(item.TrangThai)}</td><td><div class="table-actions"><button type="button" class="btn btn-small" data-detail="${esc(item.MaKH)}">Chi tiết</button><button type="button" class="btn customer-action-icon" data-edit="${esc(item.MaKH)}" title="Sửa khách hàng" aria-label="Sửa khách hàng">${customerIcon('pencil')}</button><button type="button" class="btn customer-action-icon" data-lock="${esc(item.MaKH)}" data-status="${esc(item.TrangThai)}" title="${item.TrangThai === 'Hoạt động' ? 'Khóa tài khoản' : 'Mở khóa tài khoản'}" aria-label="${item.TrangThai === 'Hoạt động' ? 'Khóa tài khoản' : 'Mở khóa tài khoản'}">${customerIcon(item.TrangThai === 'Hoạt động' ? 'lock' : 'lock-open')}</button><button type="button" class="btn customer-action-icon btn-danger" data-delete="${esc(item.MaKH)}" title="Xóa khách hàng" aria-label="Xóa khách hàng">${customerIcon('trash-2')}</button></div></td></tr>`).join('') :
+      `<tr><td colspan="5" class="empty">Không có dữ liệu</td></tr>`;
   } catch (e) {
-    tbody.innerHTML = `<tr><td colspan="8" class="empty">Không tải được dữ liệu: ${esc(e.message)}</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="5" class="empty">Không tải được dữ liệu: ${esc(e.message)}</td></tr>`;
   }
 }
 
@@ -76,6 +76,36 @@ page.insertAdjacentHTML('beforeend', `<div class="modal hidden" id="customerModa
 </div><div class="form-error hidden" id="customerError"></div><div class="form-actions"><button class="btn btn-primary" type="submit">Lưu</button></div></form></div></div><div id="customerToast" class="admin-toast hidden"></div>`);
 const customerForm = document.getElementById('customerForm');
 const customerModal = document.getElementById('customerModal');
+page.insertAdjacentHTML('beforeend', `
+  <dialog class="customer-reset-dialog" id="customerDetailDialog"
+          aria-labelledby="customerDetailTitle">
+    <h2 id="customerDetailTitle">Chi tiết khách hàng</h2>
+    <div id="customerDetailFields"></div>
+    <form method="dialog" class="form-actions">
+      <button type="submit" class="btn">Đóng</button>
+    </form>
+  </dialog>
+`);
+
+function showCustomerDetails(item) {
+  const fields = [
+    ['Mã khách hàng', item.MaKH],
+    ['Họ tên', item.HoTen],
+    ['Email', item.Email || item.TaiKhoan?.Email],
+    ['Số điện thoại', item.SDT],
+    ['Địa chỉ', item.DiaChi],
+    ['Ngày đăng ký', item.NgayDangKy ? shortDate(item.NgayDangKy) : ''],
+    ['Trạng thái', item.TrangThai],
+  ];
+
+  document.getElementById('customerDetailFields').innerHTML = fields
+    .map(([label, value]) =>
+      `<p><strong>${label}</strong><br>${esc(value || 'Chưa cập nhật')}</p>`
+    )
+    .join('');
+
+  document.getElementById('customerDetailDialog').showModal();
+}
 let editingCode = null;
 function setPasswordMode(editing) {
   customerForm.elements.MatKhau.disabled = editing;
@@ -126,7 +156,7 @@ document.getElementById('addCustomer').onclick = () => {
 };
 document.getElementById('tbody').addEventListener('click', async event => {
   const button = event.target.closest('button'); if (!button) return;
-  const code = button.dataset.edit || button.dataset.lock || button.dataset.delete;
+  const code = button.dataset.detail || button.dataset.edit || button.dataset.lock || button.dataset.delete;
   button.disabled = true;
   try {
     if (button.dataset.delete) {
@@ -136,6 +166,10 @@ document.getElementById('tbody').addEventListener('click', async event => {
     }
     const result = await request('/admin/customers/' + encodeURIComponent(code));
     const item = result.data;
+    if (button.dataset.detail) {
+      showCustomerDetails(item);
+      return;
+    }
     if (button.dataset.lock) {
       const status = item.TrangThai === 'Hoạt động' ? 'Bị khóa' : 'Hoạt động';
       if (!confirm(status + ' tài khoản ' + code + '?')) return;

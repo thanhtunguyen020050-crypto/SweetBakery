@@ -13,7 +13,8 @@ const items = [
 
 export function renderSidebar(active) {
     const base = '/admin';
-
+    const role = document.body.dataset.accountRole;
+    const visibleItems = items.filter(([key]) => key !== 'employees' || role === 'QT');
     return `
         <aside class="sidebar">
 
@@ -32,23 +33,12 @@ export function renderSidebar(active) {
                     >
                 </a>
 
-                <!-- NÚT THU / MỞ -->
-                <button
-                    id="sidebarToggle"
-                    class="sidebar-toggle"
-                    type="button"
-                    title="Thu / mở menu"
-                    aria-label="Thu hoặc mở menu"
-                >
-                    ‹
-                </button>
-
             </div>
 
             <!-- MENU -->
             <nav class="nav">
 
-                ${items.map(([key, label, icon]) => `
+                ${visibleItems.map(([key, label, icon]) => `
                     <a
                         href="${base}/${key}"
                         class="nav-item ${active === key ? 'active' : ''}"
@@ -65,27 +55,6 @@ export function renderSidebar(active) {
                 `).join('')}
 
             </nav>
-
-            <!-- 	Maison Mocha -->
-            <div class="sidebar-story">
-
-                <img
-                    src="/admin/assets/maison-mocha-sidebar.png"
-                    class="sidebar-prince-art"
-                    alt="Maison Mocha"
-                >
-
-                <div class="sidebar-quote">
-                    “Điều quan trọng không phải là mắt thấy,
-                    mà là trái tim cảm nhận.”
-                </div>
-
-                <div class="sidebar-source">
-                    — Maison Mocha
-                </div>
-
-            </div>
-
         </aside>
     `;
 }

@@ -77,7 +77,9 @@ Route::prefix('admin')->name('admin.')->middleware(\App\Http\Middleware\EnsureAc
     Route::get('/categories', [AdminCategoryController::class, 'index'])->name('categories');
     Route::get('/orders', [AdminOrderController::class, 'index'])->name('orders');
     Route::get('/customers', [AdminCustomerController::class, 'index'])->name('customers');
-    Route::get('/employees', [AdminEmployeeController::class, 'index'])->name('employees');
+    Route::get('/employees', [AdminEmployeeController::class, 'index'])
+    ->middleware(\App\Http\Middleware\EnsureAccount::class . ':superadmin')
+    ->name('employees');
     Route::get('/promotions', [AdminPromotionController::class, 'index'])->name('promotions');
     Route::get('/carts', [AdminCartController::class, 'index'])->name('carts');
     Route::get('/favorites', [AdminFavoriteController::class, 'index'])->name('favorites');

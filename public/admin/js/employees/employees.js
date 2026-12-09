@@ -118,7 +118,7 @@ page.innerHTML = `
                 <tr>
                     <th>Mã NV</th>
                     <th>Họ tên</th>
-                    <th>Chức vụ</th>
+                    <th>Vai trò</th>
                     <th>SĐT</th>
                     <th>Ngày vào làm</th>
                     <th>Trạng thái</th>
@@ -232,49 +232,7 @@ page.innerHTML = `
 
 
                 <!-- CHỨC VỤ -->
-                <div class="form-group">
-
-                    <label for="ChucVu">
-                        Chức vụ *
-                    </label>
-
-                    <select
-                        id="ChucVu"
-                        required
-                    >
-
-                        <option value="">
-                            -- Chọn chức vụ --
-                        </option>
-
-                        <option value="Quản lý">
-                            Quản lý
-                        </option>
-
-                        <option value="Kế toán">
-                            Kế toán
-                        </option>
-
-                        <option value="Lễ Tân">
-                            Lễ Tân
-                        </option>
-
-                        <option value="Bán Hàng">
-                            Bán Hàng
-                        </option>
-
-                        <option value="Nhân sự">
-                            Nhân sự
-                        </option>
-
-                        <option value="IT">
-                            IT
-                        </option>
-
-                    </select>
-
-                </div>
-
+                <input type="hidden" id="ChucVu" value="Nhân viên">
 
                 <!-- SĐT -->
                 <div class="form-group">
@@ -358,9 +316,6 @@ page.innerHTML = `
                     >
 
                 </div>
-
-
-                <div class="form-group"><label for="AccountRole">Quyền tài khoản</label><select id="AccountRole"><option value="NV">Nhân viên</option><option value="MN">Admin</option></select></div>
                 <!-- PASSWORD -->
                 <div class="form-group full" id="employeePasswordField">
 
@@ -801,11 +756,8 @@ function renderEmployees(items) {
 
 
                     <td>
-                        ${esc(
-                            item.ChucVu
-                        )}
+                        ${item.TaiKhoan?.Quyen?.MaQ === 'QT' ? 'Admin' : 'Nhân viên'}
                     </td>
-
 
                     <td>
                         ${esc(
@@ -928,6 +880,7 @@ function bindRowEvents() {
 function openCreateEmployee() {
 
     employeeForm.reset();
+    document.getElementById('ChucVu').value = 'Nhân viên';
     setEmployeePasswordMode(false);
 
 
@@ -1053,17 +1006,7 @@ async function openEditEmployee(
             .value =
                 item.HoTen
                 ?? '';
-
-
-        document
-            .getElementById(
-                'ChucVu'
-            )
-            .value =
-                item.ChucVu
-                ?? '';
-
-
+        document.getElementById('ChucVu').value = item.ChucVu || 'Nhân viên';
         document
             .getElementById(
                 'SDT'
@@ -1110,7 +1053,7 @@ async function openEditEmployee(
                 item.TaiKhoan?.Email
                 ?? item.Email
                 ?? '';
-        document.getElementById('AccountRole').value = item.TaiKhoan?.Quyen?.MaQ || 'NV';
+        
 
 
         document
@@ -1255,7 +1198,6 @@ function getEmployeePayload() {
 
 
     payload.TaiKhoan = payload.TaiKhoan || {};
-    payload.TaiKhoan.Quyen = {MaQ: document.getElementById('AccountRole').value};
     return payload;
 }
 

@@ -152,11 +152,34 @@ function populateStatuses(id, values, title, selected) {
   select.value = selected;
 }
 function renderPagination(pagination) {
-  const pages = Math.max(1, pagination.totalPages);
-  const button = (number, label, title, disabled = false, current = false) => `<button type="button" class="btn${current ? ' is-current' : ''}" data-order-page="${number}" title="${title}" aria-label="${title}" ${disabled ? 'disabled' : ''} ${current ? 'aria-current="page"' : ''}>${label}</button>`;
-  document.getElementById('orderPagination').innerHTML = button(currentPage - 1, '‹', 'Trang trước', currentPage <= 1)
-    + Array.from({length: pages}, (_, i) => button(i + 1, i + 1, `Trang ${i + 1}`, false, i + 1 === currentPage)).join('')
-    + button(currentPage + 1, '›', 'Trang sau', currentPage >= pages);
+    const pages = Math.max(1, pagination.totalPages);
+    const nearby = [...new Set([
+        1, currentPage - 1, currentPage, currentPage + 1, pages,
+    ])]
+        .filter(page => page >= 1 && page <= pages)
+        .sort((a, b) => a - b);
+
+    const button = (page, label, title, disabled = false) => {
+        const active = page === currentPage && !disabled;
+        return `<button type="button"
+            class="btn${active ? ' is-current' : ''}"
+            data-order-page="${page}"
+            aria-label="${title}"
+            ${active ? 'aria-current="page"' : ''}
+            ${disabled ? 'disabled' : ''}
+        >${label}</button>`;
+    };
+
+    const numbers = nearby.map((page, index) => {
+        const gap = index > 0 && page - nearby[index - 1] > 1;
+        return (gap ? '<span aria-hidden="true">…</span>' : '')
+            + button(page, page, `Trang ${page}`);
+    }).join('');
+
+    document.getElementById('orderPagination').innerHTML =
+        button(currentPage - 1, '‹', 'Trang trước', currentPage <= 1)
+        + numbers
+        + button(currentPage + 1, '›', 'Trang sau', currentPage >= pages);
 }
 async function load() {
   const tbody = document.getElementById('tbody');

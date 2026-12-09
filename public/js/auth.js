@@ -205,6 +205,7 @@ function redirectAfterLogin() {
     }
 
     switch (user.role) {
+        case "QT":
         case "MN":
             window.location.href =
                 "/admin/dashboard";
