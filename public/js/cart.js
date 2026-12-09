@@ -1,6 +1,6 @@
 ﻿/* =========================================================
    CART PAGE
-   Maison Mocha Pâtisserie
+   Bộ Tứ Siêu Đẳng Pâtisserie
 ========================================================= */
 
 let pendingDeleteIndex = null;

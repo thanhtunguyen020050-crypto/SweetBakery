@@ -1,5 +1,5 @@
 @extends('layouts.admin')
-@section('title', 'Bình luận khách hàng | Maison Mocha')
+@section('title', 'Bình luận khách hàng | Bộ Tứ Siêu Đẳng')
 @section('styles')
 <meta name="csrf-token" content="{{ csrf_token() }}">
 <link rel="stylesheet" href="{{ asset('admin/css/reviews.css') }}">

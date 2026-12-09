@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Gợi ý bổ sung bánh | Maison Mocha')
+@section('title', 'Gợi ý bổ sung bánh | Bộ Tứ Siêu Đẳng')
 
 @section('styles')
     <link rel="stylesheet" href="{{ asset('admin/css/product-recommendations.css') }}">

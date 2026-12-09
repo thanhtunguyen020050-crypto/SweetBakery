@@ -15,7 +15,7 @@
         'Phiên trò chuyện đã hết hạn. Bạn vui lòng tải lại trang.',
         'Bạn vui lòng nhập câu hỏi tối đa 1.000 ký tự.', 'Bạn vui lòng nhập câu hỏi.',
     ]);
-    const greeting = 'Chào bạn, mình là trợ lý của Maison Mocha Pâtisserie. Mình có thể giúp chọn bánh theo hương vị, ngân sách, xem ưu đãi và tra cứu đơn hàng của bạn.';
+    const greeting = 'Chào bạn, mình là trợ lý của Bộ Tứ Siêu Đẳng Pâtisserie. Mình có thể giúp chọn bánh theo hương vị, ngân sách, xem ưu đãi và tra cứu đơn hàng của bạn.';
     const scroll = () => { log.scrollTop = log.scrollHeight; };
     function bubble(text, kind = '') {
         const element = document.createElement('div');

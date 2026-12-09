@@ -11,7 +11,7 @@
     >
 
     <title>
-        Quên mật khẩu | Maison Mocha Pâtisserie
+        Quên mật khẩu | Bộ Tứ Siêu Đẳng Pâtisserie
     </title>
 
     <link rel="preconnect"
@@ -48,7 +48,7 @@
 
             <img
                 src="{{ asset("assets/") }}/logo.png"
-                alt="Maison Mocha Pâtisserie"
+                alt="Bộ Tứ Siêu Đẳng Pâtisserie"
                 class="brand-logo-image"
             >
 
@@ -92,7 +92,7 @@
 
                 <img
                     src="{{ asset("assets/") }}/logo.png"
-                    alt="Maison Mocha Pâtisserie"
+                    alt="Bộ Tứ Siêu Đẳng Pâtisserie"
                     class="mobile-logo-image"
                 >
 

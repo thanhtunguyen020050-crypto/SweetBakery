@@ -1,7 +1,7 @@
 <header class="site-header">
     <div class="container nav-wrap">
         <a href="{{ route('home') }}" class="logo">
-            <span class="logo-script"><img src="{{ asset('admin/assets/brand-logo.png') }}" alt="Maison Mocha Logo" width="112" height="55"></span>
+            <span class="logo-script"><img src="{{ asset('admin/assets/brand-logo.png') }}" alt="Bộ Tứ Siêu Đẳng Logo" width="112" height="55"></span>
         </a>
 
         <button class="menu-toggle" id="menuToggle" aria-label="Mở menu"><i class="fa-solid fa-bars"></i></button>

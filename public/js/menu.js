@@ -1344,7 +1344,7 @@ function renderMenuCard(
         product.TenSP ||
         product.name ||
         product.tenSP ||
-        'Bánh ngọt Maison Mocha';
+        'Bánh ngọt Bộ Tứ Siêu Đẳng';
 
 
     /* =========================

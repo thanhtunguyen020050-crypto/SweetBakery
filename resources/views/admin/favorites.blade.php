@@ -1,6 +1,6 @@
 ﻿@extends('layouts.admin')
 
-@section('title', 'Quản lý yêu thích | Maison Mocha')
+@section('title', 'Quản lý yêu thích | Bộ Tứ Siêu Đẳng')
 
 
 @section('scripts')

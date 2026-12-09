@@ -1,6 +1,6 @@
 ﻿@extends('layouts.app')
 
-@section('title', 'Đánh giá sản phẩm | Maison Mocha Pâtisserie')
+@section('title', 'Đánh giá sản phẩm | Bộ Tứ Siêu Đẳng Pâtisserie')
 
 @section('styles')
     <link rel="stylesheet" href="{{ asset('css/add_rating.css') }}">
